@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SvitloTime</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span id="headerDot" class="dot dot-unknown"></span>
+        <span class="brand-name">SvitloTime</span>
+        <span id="queueBadge" class="badge">Черга 3.1</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button id="tabBtnStatus" class="tab-btn active" type="button">Графік / Статус</button>
+      <button id="tabBtnSettings" class="tab-btn" type="button">Налаштування</button>
+    </nav>
+
+    <main id="tabStatus" class="tab-panel active">
+      <div id="sourceLine" class="source-line"></div>
+      <div id="noticeBox" class="notice" hidden></div>
+
+      <section id="heroCard" class="hero hero-unknown">
+        <div class="hero-top">
+          <span id="heroDot" class="dot dot-lg dot-unknown"></span>
+          <h1 id="heroHeadline" class="hero-title">Очікування даних...</h1>
+        </div>
+        <p id="heroSubline" class="hero-sub"></p>
+        <p id="heroCountdown" class="hero-countdown"></p>
+      </section>
+
+      <div class="section-label">РОЗКЛАД ВІДКЛЮЧЕНЬ</div>
+      <div id="scheduleList" class="schedule-card"></div>
+
+      <footer class="footer">
+        <span id="updatedLabel" class="updated-label">Оновлено: —</span>
+        <button id="refreshBtn" class="btn btn-primary" type="button">Оновити</button>
+      </footer>
+    </main>
+
+    <main id="tabSettings" class="tab-panel">
+      <div class="settings-scroll">
+        <div class="section-label">МІСЦЕ ТА ЧЕРГА</div>
+        <section class="card">
+          <div class="row">
+            <label for="selRegion">Місто / область</label>
+            <select id="selRegion" class="select select-wide"></select>
+          </div>
+          <div class="row" id="rowOperator">
+            <label for="selOperator">Оператор</label>
+            <select id="selOperator" class="select select-wide"></select>
+          </div>
+          <div class="row">
+            <label for="selQueue">Черга</label>
+            <select id="selQueue" class="select"></select>
+          </div>
+          <p id="regionHint" class="hint">Свою чергу дізнайтесь на сайті оператора за адресою.</p>
+        </section>
+
+        <div class="section-label">ОНОВЛЕННЯ</div>
+        <section class="card">
+          <div class="row">
+            <label for="selInterval">Автооновлення</label>
+            <select id="selInterval" class="select"></select>
+          </div>
+        </section>
+
+        <div class="section-label">СПОВІЩЕННЯ</div>
+        <section class="card">
+          <div class="row-inline">
+            <span class="row-caption">Події:</span>
+            <label class="check"><input id="chkNotifyOff" type="checkbox" /> Вимкнення</label>
+            <label class="check"><input id="chkNotifyOn" type="checkbox" /> Увімкнення</label>
+          </div>
+          <div class="row-inline">
+            <span class="row-caption">Завчасно:</span>
+            <div id="warnCheckboxes" class="warn-group"></div>
+          </div>
+          <div class="row-inline">
+            <span class="row-caption">Тест:</span>
+            <div id="warnTestButtons" class="warn-group"></div>
+          </div>
+          <p id="permHint" class="hint warn" hidden>
+            Браузер блокує сповіщення. Увімкніть їх у налаштуваннях Windows/macOS/Chrome
+            (Параметри → Сповіщення → Google Chrome) і дозвольте для цього розширення.
+          </p>
+        </section>
+
+        <div class="section-label">ЗВУК</div>
+        <section class="card">
+          <div class="row">
+            <label class="check"><input id="chkSoundOn" type="checkbox" /> Звукові сповіщення</label>
+            <button id="previewSoundBtn" class="btn btn-subtle btn-sm" type="button">▶ Перевірити</button>
+          </div>
+          <div class="row">
+            <label for="selSound">Мелодія</label>
+            <select id="selSound" class="select select-wide"></select>
+          </div>
+          <div class="row">
+            <label for="rngVolume">Гучність</label>
+            <div class="volume-wrap">
+              <input id="rngVolume" class="slider" type="range" min="0" max="100" step="1" />
+              <span id="volValue" class="vol-val">70%</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions-row">
+          <button id="testNotifyBtn" class="btn btn-subtle btn-full" type="button">Тест сповіщення</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

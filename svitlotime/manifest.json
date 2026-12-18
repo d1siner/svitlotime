@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "SvitloTime — Графік відключень",
+  "short_name": "SvitloTime",
+  "version": "1.3.1",
+  "description": "Графіки відключень світла для вашого міста/області: ДТЕК, обленерго. Живий таймер і сповіщення.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://be-svitlo.oe.if.ua/*",
+    "https://app.yasno.ua/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SvitloTime",
+    "default_icon": {
+      "16": "icons/unknown-16.png",
+      "32": "icons/unknown-32.png",
+      "48": "icons/unknown-48.png",
+      "128": "icons/unknown-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/on-16.png",
+    "32": "icons/on-32.png",
+    "48": "icons/on-48.png",
+    "128": "icons/on-128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
